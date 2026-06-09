@@ -8,6 +8,7 @@ import {
   Legend,
   BarElement,
   LineElement,
+  RadialLinearScale,
   ArcElement,
   PointElement,
   CategoryScale,
@@ -17,13 +18,15 @@ import {
 import {
   Bar,
   Line,
-  Pie
+  Pie,
+  Radar
 } from "vue-chartjs";
 
 ChartJS.register(
   Title,
   Tooltip,
   Legend,
+  RadialLinearScale,
   BarElement,
   LineElement,
   ArcElement,
@@ -107,6 +110,29 @@ const chartData = computed(() => ({
     }
   ]
 }));
+const radarData = computed(() => ({
+
+  labels: [
+    "Puntos",
+    "Victorias",
+    "Goles Favor",
+    "Valor Plantilla",
+    "Ingresos"
+  ],
+
+  datasets: props.datos.map(equipo => ({
+    label: equipo.nombre,
+
+    data: [
+      equipo.puntos || 0,
+      equipo.victorias || 0,
+      equipo.golesFavor || 0,
+      equipo.valorPlantilla || 0,
+      equipo.ingresosTotales || 0
+    ]
+  }))
+
+}));
 
 /*
 |--------------------------------------------------------------------------
@@ -171,6 +197,10 @@ const chartOptions = computed(() => ({
       :data="chartData"
       :options="chartOptions"
     />
+    <Radar
+  v-if="grafico === 'radar'"
+  :data="radarData"
+/>
 
   </div>
 
